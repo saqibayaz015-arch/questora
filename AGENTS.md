@@ -33,3 +33,4 @@ use the editor.
 - Every page renders inside `PageShell` (wired once in `src/routes/__root.tsx`); pages return only their title and cards, built from the helpers in `src/components/site/PageShell.tsx`. Why: the header, curved background and footer must stay identical site-wide.
 - The site is static: forms and searches show an inline "not connected yet" note (`ComingSoonNote`) instead of calling a backend. Why: the user asked for a static clone only.
 - State tiles and state pages read from `src/data/states.ts` and `src/data/places.json`; listings never include personal names or phone numbers. Why: only place-level directory data belongs in a static build.
+- Images the site shows (state tiles, logo) are real files under `public/images/` referenced by plain paths like `/images/states/<slug>.jpg`, never `.asset.json` pointers or `/__l5e/` URLs. Why: the site is deployed on Vercel from GitHub, where Lovable's asset CDN paths do not exist.
