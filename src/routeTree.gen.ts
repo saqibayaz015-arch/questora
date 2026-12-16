@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PeopleSearchRouteImport } from './routes/people-search'
+import { Route as PhoneSearchRouteImport } from './routes/phone-search'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RemovalRouteImport } from './routes/removal'
+import { Route as DirectoryStateRouteImport } from './routes/directory.$state'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PeopleSearchRoute = PeopleSearchRouteImport.update({
+  id: '/people-search',
+  path: '/people-search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PhoneSearchRoute = PhoneSearchRouteImport.update({
+  id: '/phone-search',
+  path: '/phone-search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RemovalRoute = RemovalRouteImport.update({
+  id: '/removal',
+  path: '/removal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DirectoryStateRoute = DirectoryStateRouteImport.update({
+  id: '/directory/$state',
+  path: '/directory/$state',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/login': typeof LoginRoute
+  '/people-search': typeof PeopleSearchRoute
+  '/phone-search': typeof PhoneSearchRoute
+  '/privacy': typeof PrivacyRoute
+  '/removal': typeof RemovalRoute
+  '/directory/$state': typeof DirectoryStateRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/login': typeof LoginRoute
+  '/people-search': typeof PeopleSearchRoute
+  '/phone-search': typeof PhoneSearchRoute
+  '/privacy': typeof PrivacyRoute
+  '/removal': typeof RemovalRoute
+  '/directory/$state': typeof DirectoryStateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/login': typeof LoginRoute
+  '/people-search': typeof PeopleSearchRoute
+  '/phone-search': typeof PhoneSearchRoute
+  '/privacy': typeof PrivacyRoute
+  '/removal': typeof RemovalRoute
+  '/directory/$state': typeof DirectoryStateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/contact'
+    | '/login'
+    | '/people-search'
+    | '/phone-search'
+    | '/privacy'
+    | '/removal'
+    | '/directory/$state'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/contact'
+    | '/login'
+    | '/people-search'
+    | '/phone-search'
+    | '/privacy'
+    | '/removal'
+    | '/directory/$state'
+  id:
+    | '__root__'
+    | '/'
+    | '/contact'
+    | '/login'
+    | '/people-search'
+    | '/phone-search'
+    | '/privacy'
+    | '/removal'
+    | '/directory/$state'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactRoute: typeof ContactRoute
+  LoginRoute: typeof LoginRoute
+  PeopleSearchRoute: typeof PeopleSearchRoute
+  PhoneSearchRoute: typeof PhoneSearchRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RemovalRoute: typeof RemovalRoute
+  DirectoryStateRoute: typeof DirectoryStateRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/people-search': {
+      id: '/people-search'
+      path: '/people-search'
+      fullPath: '/people-search'
+      preLoaderRoute: typeof PeopleSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/phone-search': {
+      id: '/phone-search'
+      path: '/phone-search'
+      fullPath: '/phone-search'
+      preLoaderRoute: typeof PhoneSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/removal': {
+      id: '/removal'
+      path: '/removal'
+      fullPath: '/removal'
+      preLoaderRoute: typeof RemovalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/directory/$state': {
+      id: '/directory/$state'
+      path: '/directory/$state'
+      fullPath: '/directory/$state'
+      preLoaderRoute: typeof DirectoryStateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactRoute: ContactRoute,
+  LoginRoute: LoginRoute,
+  PeopleSearchRoute: PeopleSearchRoute,
+  PhoneSearchRoute: PhoneSearchRoute,
+  PrivacyRoute: PrivacyRoute,
+  RemovalRoute: RemovalRoute,
+  DirectoryStateRoute: DirectoryStateRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

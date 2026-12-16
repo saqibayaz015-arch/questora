@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Questora site rules
+- Every page renders inside `PageShell` (wired once in `src/routes/__root.tsx`); pages return only their title and cards, built from the helpers in `src/components/site/PageShell.tsx`. Why: the header, curved background and footer must stay identical site-wide.
+- The site is static: forms and searches show an inline "not connected yet" note (`ComingSoonNote`) instead of calling a backend. Why: the user asked for a static clone only.
+- State tiles and state pages read from `src/data/states.ts` and `src/data/places.json`; listings never include personal names or phone numbers. Why: only place-level directory data belongs in a static build.
