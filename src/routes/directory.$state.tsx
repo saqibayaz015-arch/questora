@@ -7,7 +7,9 @@ import { filterZips, paginate, PAGE_SIZE, zipsQuery } from "@/data/zips";
 
 export const Route = createFileRoute("/directory/$state")({
   validateSearch: (search: Record<string, unknown>): { q?: string; page?: number } => {
-    const q = typeof search["q"] === "string" ? search["q"] : "";
+    // A typed ZIP such as 36104 arrives from the URL as a number.
+    const raw = search["q"];
+    const q = typeof raw === "string" ? raw : typeof raw === "number" ? String(raw) : "";
     const page = Number(search["page"]);
     return {
       ...(q ? { q } : {}),
@@ -72,7 +74,9 @@ function StateError() {
 
 function StatePage() {
   const { state } = Route.useLoaderData();
-  const { q = "", page = 1 } = Route.useSearch();
+  const search = Route.useSearch();
+  const q = String(search.q ?? "");
+  const page = search.page ?? 1;
   const navigate = Route.useNavigate();
   const { data, isPending, isError } = useQuery(zipsQuery(state.abbr));
 
@@ -101,7 +105,7 @@ function StatePage() {
       <PageTitle>{state.label}</PageTitle>
       <PageCard>
         <CardHeading>Cities and ZIP codes in {state.name}</CardHeading>
-        <p className="mt-4 text-center">Find your local directory by selecting the ZIP code.</p>
+        <p className="mt-4 text-center">Find your local directory by selecting the place.</p>
 
         {isPending ? (
           <p role="status" className={notice}>
@@ -139,7 +143,7 @@ function StatePage() {
               <table className="w-full min-w-[480px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="bg-navy text-navy-foreground">
-                    <th scope="col" className="px-3 py-2.5 font-semibold">City</th>
+                    <th scope="col" className="px-3 py-2.5 font-semibold">Place</th>
                     <th scope="col" className="px-3 py-2.5 font-semibold">ZIP code</th>
                     <th scope="col" className="px-3 py-2.5 font-semibold">County</th>
                   </tr>
@@ -148,7 +152,13 @@ function StatePage() {
                   {rows.map((p) => (
                     <tr key={p.zip} className="border-b border-border odd:bg-muted/60">
                       <td className="px-3 py-2.5">
-                        {p.city}, {state.abbr}
+                        <Link
+                          to="/directory/$state/$zip"
+                          params={{ state: state.slug, zip: p.zip }}
+                          className="font-semibold text-primary underline hover:no-underline"
+                        >
+                          Directory of {p.city}, {state.abbr}
+                        </Link>
                       </td>
                       <td className="px-3 py-2.5 tabular-nums">
                         <Link

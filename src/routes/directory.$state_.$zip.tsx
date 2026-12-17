@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ChevronRight, Home } from "lucide-react";
+import { ListingDirectory } from "@/components/site/ListingDirectory";
 import { CardHeading, PageCard, PageTitle } from "@/components/site/PageShell";
 import { findState } from "@/data/states";
 import { zipsQuery } from "@/data/zips";
@@ -16,7 +17,7 @@ export const Route = createFileRoute("/directory/$state_/$zip")({
       return { meta: [{ title: "ZIP code — Questora" }, { name: "robots", content: "noindex" }] };
     }
     const title = `ZIP ${loaderData.zip}, ${loaderData.state.name} — Questora`;
-    const description = `City, county and map for ZIP code ${loaderData.zip} in ${loaderData.state.name}.`;
+    const description = `Business and public directory, county and map for ZIP code ${loaderData.zip} in ${loaderData.state.name}.`;
     return {
       meta: [
         { title },
@@ -139,6 +140,7 @@ function ZipPage() {
           </>
         )}
       </PageCard>
+      {row && <ListingDirectory lat={row.lat} lng={row.lng} label={`${row.city}, ${state.abbr} ${row.zip}`} />}
     </>
   );
 }
