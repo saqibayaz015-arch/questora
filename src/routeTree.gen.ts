@@ -17,6 +17,7 @@ import { Route as PhoneSearchRouteImport } from './routes/phone-search'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RemovalRouteImport } from './routes/removal'
 import { Route as DirectoryStateRouteImport } from './routes/directory.$state'
+import { Route as DirectoryStateZipRouteImport } from './routes/directory.$state_.$zip'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +59,11 @@ const DirectoryStateRoute = DirectoryStateRouteImport.update({
   path: '/directory/$state',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DirectoryStateZipRoute = DirectoryStateZipRouteImport.update({
+  id: '/directory/$state_/$zip',
+  path: '/directory/$state/$zip',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/removal': typeof RemovalRoute
   '/directory/$state': typeof DirectoryStateRoute
+  '/directory/$state/$zip': typeof DirectoryStateZipRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/removal': typeof RemovalRoute
   '/directory/$state': typeof DirectoryStateRoute
+  '/directory/$state/$zip': typeof DirectoryStateZipRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +97,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/removal': typeof RemovalRoute
   '/directory/$state': typeof DirectoryStateRoute
+  '/directory/$state_/$zip': typeof DirectoryStateZipRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +110,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/removal'
     | '/directory/$state'
+    | '/directory/$state/$zip'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/removal'
     | '/directory/$state'
+    | '/directory/$state/$zip'
   id:
     | '__root__'
     | '/'
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/removal'
     | '/directory/$state'
+    | '/directory/$state_/$zip'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,6 +144,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   RemovalRoute: typeof RemovalRoute
   DirectoryStateRoute: typeof DirectoryStateRoute
+  DirectoryStateZipRoute: typeof DirectoryStateZipRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +205,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DirectoryStateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/directory/$state_/$zip': {
+      id: '/directory/$state_/$zip'
+      path: '/directory/$state/$zip'
+      fullPath: '/directory/$state/$zip'
+      preLoaderRoute: typeof DirectoryStateZipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -204,6 +224,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   RemovalRoute: RemovalRoute,
   DirectoryStateRoute: DirectoryStateRoute,
+  DirectoryStateZipRoute: DirectoryStateZipRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

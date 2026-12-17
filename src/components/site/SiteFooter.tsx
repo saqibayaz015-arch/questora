@@ -68,6 +68,13 @@ export function SiteFooter() {
           <p className="mt-1 text-sm text-muted-foreground">
             {new Date().getFullYear()} All rights reserved
           </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Data from{" "}
+            <a href="https://www.geonames.org/" target="_blank" rel="noreferrer" className="underline">
+              GeoNames
+            </a>{" "}
+            (CC BY)
+          </p>
         </div>
       </div>
 
