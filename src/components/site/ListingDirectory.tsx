@@ -20,7 +20,7 @@ export function ListingDirectory({ lat, lng, label }: { lat: number; lng: number
 
       {isPending || (isError && isFetching) ? (
         <p role="status" className={notice}>
-          Loading the directory… this can take up to a minute.
+          Loading the directory… this can take a minute or two.
         </p>
       ) : isError ? (
         <div role="alert" className={notice}>
